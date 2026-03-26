@@ -1,34 +1,22 @@
 version: 2
 
 models:
-  - name: mart_facility_directory
+  - name: mart_malawi_requisition_by_region
     description: >
-      Enriched facility directory with geographic zone hierarchy.
-      BI contract: dashboards should query this mart, not raw tables.
+      Malawi regional requisition summary: requisition counts aggregated
+      by geographic region, program, and status. Extension mart built on
+      top of the core package's mart_requisition_summary and mart_facility_directory.
     columns:
-      - name: facility_id
-        description: Facility UUID
+      - name: region
+        description: Geographic region (parent zone or zone if no parent)
         tests:
           - not_null
-          - unique
-      - name: facility_code
+      - name: program_name
+        description: Program name
         tests:
           - not_null
-      - name: facility_name
-        tests:
-          - not_null
-
-  - name: mart_requisition_summary
-    description: >
-      Requisitions enriched with facility, program, and geographic zone names.
-      BI contract: dashboards should query this mart, not raw tables.
-    columns:
-      - name: requisition_id
-        description: Requisition UUID
-        tests:
-          - not_null
-          - unique
       - name: status
+        description: Requisition workflow status
         tests:
           - not_null
           - accepted_values:
@@ -43,9 +31,7 @@ models:
                   - RELEASED_WITHOUT_ORDER
                   - SKIPPED
                   - REJECTED
-      - name: facility_name
-        tests:
-          - not_null
-      - name: program_name
+      - name: requisition_count
+        description: Number of requisitions
         tests:
           - not_null

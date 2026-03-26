@@ -1,11 +1,10 @@
-name: olmis-analytics-core
-type: core
+name: olmis-analytics-malawi
+type: extension
 platform_version: ">=1.0.0"
 description: >
-  Reference analytics-core package for OpenLMIS/OLMIS.
-  Provides Debezium connector config, dbt models/tests, and Superset assets
-  for baseline reporting on the OpenLMIS database.
+  Reference analytics-extension package for OpenLMIS Malawi.
+  Adds country-specific dbt marts and Superset dashboards
+  on top of olmis-analytics-core.
 includes:
-  - connect
   - dbt
   - superset
